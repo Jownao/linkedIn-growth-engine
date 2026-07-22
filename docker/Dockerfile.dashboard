@@ -1,0 +1,18 @@
+FROM python:3.13-slim
+
+WORKDIR /app
+
+# Copia arquivos de dependência
+COPY requirements.txt pyproject.toml README.md /app/
+
+# Instala dependências em Python
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Copia a aplicação Streamlit
+COPY dashboard /app/dashboard
+
+ENV API_BASE_URL=http://backend:8000
+
+EXPOSE 8501
+
+CMD ["streamlit", "run", "dashboard/app.py", "--server.port=8501", "--server.address=0.0.0.0"]
